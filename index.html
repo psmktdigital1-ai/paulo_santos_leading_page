@@ -1,0 +1,649 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Paulo Santos — IA, Automação & Tráfego Pago</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;700;800&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+:root {
+  --bg: #080b14;
+  --bg2: #0d1120;
+  --bg3: #121828;
+  --gold: #c9a84c;
+  --gold2: #e8c96a;
+  --cyan: #38bdf8;
+  --green: #22c55e;
+  --white: #eeeae3;
+  --muted: #6b7280;
+  --card: #111827;
+  --border: rgba(201,168,76,0.12);
+  --border2: rgba(255,255,255,0.06);
+}
+*{margin:0;padding:0;box-sizing:border-box;}
+html{scroll-behavior:smooth;}
+body{font-family:'DM Sans',sans-serif;background:var(--bg);color:var(--white);overflow-x:hidden;}
+
+body::before{
+  content:'';position:fixed;inset:0;
+  background-image:radial-gradient(ellipse 80% 50% at 20% 20%,rgba(201,168,76,0.04) 0%,transparent 60%),
+    radial-gradient(ellipse 60% 40% at 80% 80%,rgba(56,189,248,0.03) 0%,transparent 60%);
+  pointer-events:none;z-index:0;
+}
+
+/* NAV */
+nav{
+  position:fixed;top:0;left:0;right:0;z-index:100;
+  padding:0 48px;height:60px;
+  display:flex;align-items:center;justify-content:space-between;
+  background:rgba(8,11,20,0.88);backdrop-filter:blur(24px);
+  border-bottom:1px solid var(--border2);
+}
+.nav-logo{font-family:'Syne',sans-serif;font-weight:800;font-size:1rem;color:var(--gold);letter-spacing:-0.02em;}
+.nav-links{display:flex;gap:36px;}
+.nav-links a{font-size:.82rem;color:var(--muted);text-decoration:none;transition:color .2s;letter-spacing:.02em;}
+.nav-links a:hover{color:var(--white);}
+.nav-cta{
+  background:var(--gold);color:#080b14;
+  padding:9px 22px;border-radius:6px;
+  font-size:.82rem;font-weight:600;text-decoration:none;
+  transition:all .2s;white-space:nowrap;
+}
+.nav-cta:hover{background:var(--gold2);transform:translateY(-1px);}
+
+/* HERO */
+.hero{
+  min-height:100vh;display:flex;align-items:center;
+  padding:80px 48px 60px;position:relative;z-index:1;
+}
+.hero-inner{max-width:1200px;margin:0 auto;width:100%;display:grid;grid-template-columns:1fr 440px;gap:80px;align-items:center;}
+
+.hero-badge{
+  display:inline-flex;align-items:center;gap:8px;
+  background:rgba(34,197,94,0.08);border:1px solid rgba(34,197,94,0.2);
+  padding:5px 14px;border-radius:100px;
+  font-size:.72rem;color:var(--green);
+  font-family:'Syne',sans-serif;letter-spacing:.08em;text-transform:uppercase;
+  margin-bottom:28px;
+}
+.dot-live{width:6px;height:6px;border-radius:50%;background:var(--green);box-shadow:0 0 8px var(--green);animation:blink 2s infinite;}
+@keyframes blink{0%,100%{opacity:1}50%{opacity:.3}}
+
+h1{
+  font-family:'Syne',sans-serif;font-weight:800;
+  font-size:clamp(2.4rem,4.5vw,3.8rem);
+  line-height:1.05;letter-spacing:-.04em;margin-bottom:24px;
+}
+h1 .g{color:var(--gold);}
+h1 .c{color:var(--cyan);}
+
+.hero-sub{
+  font-size:1.05rem;color:var(--muted);line-height:1.75;
+  font-weight:300;margin-bottom:40px;max-width:520px;
+}
+
+.hero-btns{display:flex;gap:14px;flex-wrap:wrap;}
+.btn-gold{
+  background:var(--gold);color:#080b14;
+  padding:14px 30px;border-radius:8px;font-weight:600;
+  font-size:.95rem;text-decoration:none;transition:all .25s;
+  display:inline-flex;align-items:center;gap:8px;
+}
+.btn-gold:hover{background:var(--gold2);transform:translateY(-2px);box-shadow:0 12px 32px rgba(201,168,76,.28);}
+.btn-ghost{
+  background:transparent;color:var(--white);
+  padding:14px 30px;border-radius:8px;font-size:.95rem;
+  text-decoration:none;border:1px solid rgba(255,255,255,.1);
+  transition:all .25s;
+}
+.btn-ghost:hover{border-color:rgba(255,255,255,.25);}
+
+/* HERO CARDS */
+.hero-cards{display:flex;flex-direction:column;gap:12px;}
+.hc{
+  background:var(--card);border:1px solid var(--border2);
+  border-radius:14px;padding:16px 20px;
+  display:flex;align-items:center;gap:14px;
+  transition:all .3s;animation:float-card 4s ease-in-out infinite;
+}
+.hc:nth-child(2){animation-delay:.8s;}
+.hc:nth-child(3){animation-delay:1.6s;}
+.hc:nth-child(4){animation-delay:2.4s;}
+@keyframes float-card{0%,100%{transform:translateY(0)}50%{transform:translateY(-4px)}}
+.hc:hover{border-color:rgba(201,168,76,.25);transform:translateY(-3px) !important;}
+.hc-icon{font-size:1.5rem;width:40px;text-align:center;flex-shrink:0;}
+.hc-info{}
+.hc-name{font-family:'Syne',sans-serif;font-size:.9rem;font-weight:700;margin-bottom:2px;}
+.hc-status{font-size:.68rem;color:var(--green);display:flex;align-items:center;gap:4px;font-family:'DM Sans',sans-serif;}
+.hc-status.amber{color:var(--gold);}
+.sdot{width:4px;height:4px;border-radius:50%;background:currentColor;}
+
+/* STATS */
+.stats-bar{
+  padding:56px 48px;border-top:1px solid var(--border2);border-bottom:1px solid var(--border2);
+  position:relative;z-index:1;background:var(--bg2);
+}
+.stats-inner{max-width:1100px;margin:0 auto;display:grid;grid-template-columns:repeat(5,1fr);text-align:center;}
+.stat-item{padding:0 20px;}
+.stat-item+.stat-item{border-left:1px solid var(--border2);}
+.stat-n{font-family:'Syne',sans-serif;font-size:2.2rem;font-weight:800;margin-bottom:6px;letter-spacing:-.03em;}
+.stat-l{font-size:.78rem;color:var(--muted);}
+
+/* SECTIONS */
+section{padding:100px 48px;position:relative;z-index:1;}
+.inner{max-width:1200px;margin:0 auto;}
+.eyebrow{
+  font-family:'Syne',sans-serif;font-size:.7rem;color:var(--gold);
+  letter-spacing:.15em;text-transform:uppercase;margin-bottom:14px;
+}
+.eyebrow::before{content:'// ';}
+h2{
+  font-family:'Syne',sans-serif;font-weight:800;
+  font-size:clamp(1.8rem,3vw,2.8rem);letter-spacing:-.03em;margin-bottom:14px;
+}
+.sec-sub{color:var(--muted);font-size:1rem;font-weight:300;max-width:540px;line-height:1.7;margin-bottom:60px;}
+
+/* SERVICES GRID */
+.svc-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;}
+.svc-card{
+  background:var(--card);border:1px solid var(--border2);
+  border-radius:16px;padding:28px;transition:all .3s;
+  position:relative;overflow:hidden;
+}
+.svc-card::before{
+  content:'';position:absolute;top:0;left:0;right:0;height:2px;
+  opacity:0;transition:opacity .3s;
+}
+.svc-card:hover{border-color:rgba(255,255,255,.14);transform:translateY(-4px);box-shadow:0 20px 50px rgba(0,0,0,.4);}
+.svc-card:hover::before{opacity:1;}
+.acc-gold::before{background:linear-gradient(90deg,var(--gold),var(--gold2));}
+.acc-cyan::before{background:linear-gradient(90deg,var(--cyan),#0284c7);}
+.acc-green::before{background:linear-gradient(90deg,var(--green),#16a34a);}
+.acc-purple::before{background:linear-gradient(90deg,#a78bfa,#7c3aed);}
+.acc-orange::before{background:linear-gradient(90deg,#fb923c,#ea580c);}
+.acc-pink::before{background:linear-gradient(90deg,#f472b6,#db2777);}
+.acc-teal::before{background:linear-gradient(90deg,#2dd4bf,#0d9488);}
+
+.svc-icon{font-size:1.8rem;margin-bottom:16px;display:block;}
+.svc-name{font-family:'Syne',sans-serif;font-weight:700;font-size:1rem;margin-bottom:10px;letter-spacing:-.02em;}
+.svc-desc{font-size:.8rem;color:var(--muted);line-height:1.65;font-weight:300;margin-bottom:16px;}
+.svc-tools{display:flex;flex-wrap:wrap;gap:5px;}
+.tool-tag{
+  font-size:.62rem;padding:3px 8px;border-radius:4px;
+  background:rgba(255,255,255,.05);color:var(--muted);
+  border:1px solid var(--border2);
+}
+.svc-price{font-size:.75rem;color:var(--gold);margin-top:14px;font-weight:500;}
+
+/* PROJETOS */
+.proj-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:20px;}
+.proj-card{
+  background:var(--card);border:1px solid var(--border2);
+  border-radius:16px;overflow:hidden;transition:all .3s;
+}
+.proj-card:hover{transform:translateY(-5px);border-color:rgba(255,255,255,.15);box-shadow:0 24px 60px rgba(0,0,0,.45);}
+.proj-top{
+  height:130px;display:flex;align-items:center;justify-content:center;font-size:3rem;
+}
+.pt-gold{background:linear-gradient(135deg,rgba(201,168,76,.08),rgba(201,168,76,.02));border-bottom:1px solid rgba(201,168,76,.1);}
+.pt-green{background:linear-gradient(135deg,rgba(34,197,94,.08),rgba(34,197,94,.02));border-bottom:1px solid rgba(34,197,94,.1);}
+.pt-cyan{background:linear-gradient(135deg,rgba(56,189,248,.08),rgba(56,189,248,.02));border-bottom:1px solid rgba(56,189,248,.1);}
+.pt-orange{background:linear-gradient(135deg,rgba(251,146,60,.08),rgba(251,146,60,.02));border-bottom:1px solid rgba(251,146,60,.1);}
+.pt-purple{background:linear-gradient(135deg,rgba(167,139,250,.08),rgba(167,139,250,.02));border-bottom:1px solid rgba(167,139,250,.1);}
+.pt-pink{background:linear-gradient(135deg,rgba(244,114,182,.08),rgba(244,114,182,.02));border-bottom:1px solid rgba(244,114,182,.1);}
+.proj-body{padding:22px;}
+.proj-tags{display:flex;gap:5px;flex-wrap:wrap;margin-bottom:10px;}
+.ptag{font-size:.62rem;font-family:'Syne',sans-serif;padding:3px 8px;border-radius:4px;font-weight:700;letter-spacing:.05em;text-transform:uppercase;}
+.ptag-g{background:rgba(201,168,76,.1);color:var(--gold);}
+.ptag-c{background:rgba(56,189,248,.1);color:var(--cyan);}
+.ptag-gr{background:rgba(34,197,94,.1);color:var(--green);}
+.ptag-p{background:rgba(167,139,250,.1);color:#a78bfa;}
+.ptag-o{background:rgba(251,146,60,.1);color:#fb923c;}
+.ptag-pk{background:rgba(244,114,182,.1);color:#f472b6;}
+.proj-name{font-family:'Syne',sans-serif;font-weight:700;font-size:.98rem;letter-spacing:-.02em;margin-bottom:8px;}
+.proj-desc{font-size:.78rem;color:var(--muted);line-height:1.6;font-weight:300;margin-bottom:16px;}
+.proj-results{display:flex;flex-direction:column;gap:5px;margin-bottom:16px;}
+.pr{display:flex;align-items:flex-start;gap:7px;font-size:.75rem;color:var(--muted);}
+.pr-check{color:var(--green);flex-shrink:0;font-weight:700;}
+.proj-link{
+  display:inline-flex;align-items:center;gap:6px;
+  font-size:.75rem;font-weight:500;text-decoration:none;
+  color:var(--white);padding:7px 14px;border-radius:6px;
+  border:1px solid rgba(255,255,255,.1);background:var(--bg3);transition:all .2s;
+}
+.proj-link:hover{border-color:var(--gold);color:var(--gold);}
+.proj-link-lock{color:var(--muted);border-color:rgba(255,255,255,.05);cursor:default;}
+.proj-link-lock:hover{border-color:rgba(255,255,255,.05);color:var(--muted);}
+
+/* STEPS */
+.steps{display:grid;grid-template-columns:repeat(4,1fr);gap:0;position:relative;margin-top:60px;}
+.steps::before{
+  content:'';position:absolute;top:28px;left:12%;right:12%;height:1px;
+  background:linear-gradient(90deg,transparent,var(--gold),var(--cyan),transparent);opacity:.2;
+}
+.step{text-align:center;padding:0 16px;}
+.step-num{
+  width:56px;height:56px;background:var(--card);border:1px solid var(--border);
+  border-radius:50%;display:flex;align-items:center;justify-content:center;
+  font-family:'Syne',sans-serif;font-weight:800;font-size:1.1rem;color:var(--gold);
+  margin:0 auto 20px;position:relative;z-index:1;
+}
+.step-title{font-family:'Syne',sans-serif;font-weight:700;font-size:.9rem;margin-bottom:8px;}
+.step-desc{font-size:.78rem;color:var(--muted);line-height:1.6;}
+
+/* PRICES */
+.price-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;}
+.price-card{
+  background:var(--card);border:1px solid var(--border2);
+  border-radius:16px;padding:28px;transition:all .3s;
+  position:relative;
+}
+.price-card.featured{border-color:rgba(201,168,76,.3);}
+.price-card:hover{transform:translateY(-4px);box-shadow:0 20px 50px rgba(0,0,0,.4);}
+.featured-badge{
+  position:absolute;top:-1px;left:50%;transform:translateX(-50%);
+  background:var(--gold);color:#080b14;
+  font-size:.65rem;font-weight:700;padding:4px 12px;border-radius:0 0 8px 8px;
+  font-family:'Syne',sans-serif;letter-spacing:.08em;text-transform:uppercase;
+}
+.pkg-name{font-family:'Syne',sans-serif;font-weight:800;font-size:1.1rem;color:var(--gold);margin-bottom:6px;}
+.pkg-price{font-family:'Syne',sans-serif;font-size:1.8rem;font-weight:800;margin-bottom:4px;letter-spacing:-.03em;}
+.pkg-period{font-size:.75rem;color:var(--muted);margin-bottom:20px;}
+.pkg-divider{height:1px;background:var(--border2);margin:16px 0;}
+.pkg-items{display:flex;flex-direction:column;gap:8px;margin-bottom:24px;}
+.pkg-item{display:flex;align-items:flex-start;gap:8px;font-size:.78rem;color:var(--muted);}
+.pkg-check{color:var(--green);flex-shrink:0;font-weight:700;}
+.pkg-btn{
+  display:block;text-align:center;text-decoration:none;
+  padding:11px;border-radius:8px;font-size:.82rem;font-weight:600;
+  border:1px solid rgba(255,255,255,.1);color:var(--white);transition:all .2s;
+}
+.pkg-btn:hover{border-color:var(--gold);color:var(--gold);}
+.pkg-btn-gold{background:var(--gold);color:#080b14;border-color:var(--gold);}
+.pkg-btn-gold:hover{background:var(--gold2);color:#080b14;border-color:var(--gold2);}
+
+/* CTA */
+.cta-section{padding:100px 48px;text-align:center;position:relative;z-index:1;}
+.cta-inner{
+  max-width:680px;margin:0 auto;
+  background:var(--card);border:1px solid var(--border);
+  border-radius:24px;padding:64px 48px;position:relative;overflow:hidden;
+}
+.cta-inner::before{
+  content:'';position:absolute;inset:0;
+  background:radial-gradient(ellipse at 50% 0%,rgba(201,168,76,.06) 0%,transparent 60%);
+  pointer-events:none;
+}
+.cta-eyebrow{font-family:'Syne',sans-serif;font-size:.7rem;color:var(--gold);letter-spacing:.15em;text-transform:uppercase;margin-bottom:20px;}
+.cta-title{font-family:'Syne',sans-serif;font-weight:800;font-size:2rem;letter-spacing:-.03em;margin-bottom:16px;}
+.cta-sub{color:var(--muted);font-size:.95rem;line-height:1.7;margin-bottom:36px;font-weight:300;}
+.cta-btns{display:flex;gap:14px;justify-content:center;flex-wrap:wrap;}
+
+/* FOOTER */
+footer{
+  padding:36px 48px;border-top:1px solid var(--border2);
+  display:flex;justify-content:space-between;align-items:center;
+  position:relative;z-index:1;
+}
+.footer-l{font-size:.75rem;color:var(--muted);}
+.footer-l strong{color:var(--gold);}
+.footer-r{display:flex;gap:24px;}
+.footer-r a{font-size:.75rem;color:var(--muted);text-decoration:none;transition:color .2s;}
+.footer-r a:hover{color:var(--gold);}
+
+/* RESPONSIVE */
+@media(max-width:1100px){
+  .hero-inner{grid-template-columns:1fr;gap:40px;}
+  .hero-cards{display:none;}
+  .svc-grid{grid-template-columns:repeat(2,1fr);}
+  .stats-inner{grid-template-columns:repeat(3,1fr);gap:20px;}
+  .stat-item+.stat-item{border-left:none;}
+  .proj-grid{grid-template-columns:repeat(2,1fr);}
+  .price-grid{grid-template-columns:repeat(2,1fr);}
+  .steps{grid-template-columns:repeat(2,1fr);gap:40px;}
+  .steps::before{display:none;}
+}
+@media(max-width:700px){
+  nav{padding:0 20px;}
+  .nav-links{display:none;}
+  section{padding:60px 20px;}
+  .hero{padding:80px 20px 60px;}
+  .svc-grid{grid-template-columns:1fr;}
+  .proj-grid{grid-template-columns:1fr;}
+  .price-grid{grid-template-columns:1fr;}
+  .steps{grid-template-columns:1fr;}
+  .stats-inner{grid-template-columns:repeat(2,1fr);}
+  .cta-inner{padding:40px 24px;}
+  footer{flex-direction:column;gap:16px;text-align:center;padding:32px 20px;}
+}
+</style>
+</head>
+<body>
+
+<nav>
+  <div class="nav-logo">Paulo Santos</div>
+  <div class="nav-links">
+    <a href="#servicos">Serviços</a>
+    <a href="#projetos">Projetos</a>
+    <a href="#pacotes">Pacotes</a>
+    <a href="#contato">Contato</a>
+  </div>
+  <a href="https://calendar.app.google/T7JSVQ1ssH3UjAkE6" target="_blank" class="nav-cta">Diagnóstico gratuito</a>
+</nav>
+
+<!-- HERO -->
+<div class="hero">
+  <div class="hero-inner">
+    <div>
+      <div class="hero-badge"><span class="dot-live"></span>Disponível para novos projetos</div>
+      <h1>IA, automação<br>e tráfego pago<br>que geram <span class="g">resultado</span><br><span class="c">de verdade</span></h1>
+      <p class="hero-sub">Especialista em Dados, IA, Automação e Marketing Digital com background em E-commerce, Retail Media e Ciência de Dados. Cada projeto construído do zero para o seu negócio.</p>
+      <div class="hero-btns">
+        <a href="https://paulo-ai.streamlit.app" target="_blank" class="btn-gold">🤖 Testar o Paulo AI</a>
+        <a href="https://wa.me/5511951131232?text=Olá Paulo, vi seu site e quero saber mais" target="_blank" class="btn-ghost">Falar comigo →</a>
+      </div>
+    </div>
+    <div class="hero-cards">
+      <div class="hc"><div class="hc-icon">🤖</div><div class="hc-info"><div class="hc-name">Paulo AI</div><div class="hc-status"><span class="sdot"></span>ONLINE agora</div></div></div>
+      <div class="hc"><div class="hc-icon">📱</div><div class="hc-info"><div class="hc-name">WhatsApp Bot</div><div class="hc-status"><span class="sdot"></span>ONLINE agora</div></div></div>
+      <div class="hc"><div class="hc-icon">🎯</div><div class="hc-info"><div class="hc-name">Google & Meta Ads</div><div class="hc-status"><span class="sdot"></span>Campanhas ativas</div></div></div>
+      <div class="hc"><div class="hc-icon">📊</div><div class="hc-info"><div class="hc-name">Dashboards</div><div class="hc-status amber"><span class="sdot"></span>Em desenvolvimento</div></div></div>
+    </div>
+  </div>
+</div>
+
+<!-- STATS -->
+<div class="stats-bar">
+  <div class="stats-inner">
+    <div class="stat-item"><div class="stat-n" style="color:var(--gold)">7</div><div class="stat-l">Serviços oferecidos</div></div>
+    <div class="stat-item"><div class="stat-n" style="color:var(--cyan)">5</div><div class="stat-l">Nichos atendidos</div></div>
+    <div class="stat-item"><div class="stat-n" style="color:var(--green)">24h</div><div class="stat-l">Atendimento automático</div></div>
+    <div class="stat-item"><div class="stat-n" style="color:#a78bfa">100%</div><div class="stat-l">Leads registrados</div></div>
+    <div class="stat-item"><div class="stat-n" style="color:#fb923c">7d</div><div class="stat-l">Entrega por projeto</div></div>
+  </div>
+</div>
+
+<!-- SERVIÇOS -->
+<section id="servicos">
+  <div class="inner">
+    <div class="eyebrow">Serviços</div>
+    <h2>O que eu entrego</h2>
+    <p class="sec-sub">Não vendo template. Cada solução é construída do zero para o seu negócio e seu momento.</p>
+    <div class="svc-grid">
+
+      <div class="svc-card acc-gold">
+        <span class="svc-icon">🤖</span>
+        <div class="svc-name">Chatbot com IA</div>
+        <p class="svc-desc">Assistente treinado para o seu segmento. Atende, qualifica leads e agenda reuniões — 24h por dia no WhatsApp ou no site.</p>
+        <div class="svc-tools"><span class="tool-tag">Groq / LLaMA</span><span class="tool-tag">Gemini</span><span class="tool-tag">Streamlit</span><span class="tool-tag">Python</span></div>
+        <div class="svc-price">R$ 1.500 – 5.000 setup · R$ 300–800/mês</div>
+      </div>
+
+      <div class="svc-card acc-green">
+        <span class="svc-icon">⚙️</span>
+        <div class="svc-name">Automações com IA</div>
+        <p class="svc-desc">Processos manuais eliminados. Cobrança de documentos, follow-up, relatórios e alertas rodando sozinhos com inteligência.</p>
+        <div class="svc-tools"><span class="tool-tag">n8n</span><span class="tool-tag">Evolution API</span><span class="tool-tag">Google Sheets</span><span class="tool-tag">Python</span></div>
+        <div class="svc-price">R$ 800 – 8.000 por projeto · R$ 300–500/mês</div>
+      </div>
+
+      <div class="svc-card acc-cyan">
+        <span class="svc-icon">🎯</span>
+        <div class="svc-name">Tráfego Pago</div>
+        <p class="svc-desc">Gestão profissional de campanhas no Google, Meta e TikTok. Estratégia, criação, otimização e relatório — cada real trabalhando pelo seu negócio.</p>
+        <div class="svc-tools"><span class="tool-tag">Google Ads</span><span class="tool-tag">Meta Ads</span><span class="tool-tag">TikTok Ads</span><span class="tool-tag">GA4</span></div>
+        <div class="svc-price">R$ 500 – 1.500 setup · R$ 800–2.500/mês</div>
+      </div>
+
+      <div class="svc-card acc-purple">
+        <span class="svc-icon">📊</span>
+        <div class="svc-name">Dashboards de Performance</div>
+        <p class="svc-desc">Seus dados organizados e atualizados em tempo real. Leads, campanhas, faturamento — tudo num painel visual e acessível de qualquer lugar.</p>
+        <div class="svc-tools"><span class="tool-tag">Looker Studio</span><span class="tool-tag">Power BI</span><span class="tool-tag">Streamlit</span><span class="tool-tag">Sheets</span></div>
+        <div class="svc-price">R$ 1.200 – 3.500 setup · R$ 200–500/mês</div>
+      </div>
+
+      <div class="svc-card acc-orange">
+        <span class="svc-icon">🛒</span>
+        <div class="svc-name">Retail Media & E-commerce</div>
+        <p class="svc-desc">Gestão de campanhas e otimização de performance nas principais plataformas de marketplace. ROAS por SKU e análise competitiva.</p>
+        <div class="svc-tools"><span class="tool-tag">Amazon Ads</span><span class="tool-tag">ML Ads</span><span class="tool-tag">Shopee</span><span class="tool-tag">DSP</span></div>
+        <div class="svc-price">R$ 1.500 – 2.500 setup · R$ 1.200–2.000/mês</div>
+      </div>
+
+      <div class="svc-card acc-teal">
+        <span class="svc-icon">🔍</span>
+        <div class="svc-name">Pesquisa de Mercado com IA</div>
+        <p class="svc-desc">Inteligência competitiva automatizada. Monitoramento de concorrentes, tendências e oportunidades entregues em relatório quinzenal.</p>
+        <div class="svc-tools"><span class="tool-tag">Python</span><span class="tool-tag">Tavily</span><span class="tool-tag">IA</span><span class="tool-tag">Sheets</span></div>
+        <div class="svc-price">R$ 1.500 setup · R$ 800/mês</div>
+      </div>
+
+      <div class="svc-card acc-gold">
+        <span class="svc-icon">🧠</span>
+        <div class="svc-name">Consultoria em IA & Dados</div>
+        <p class="svc-desc">Diagnóstico completo e plano de ação. Você sai com clareza sobre o que implementar, em que ordem e com que ferramentas — sem desperdício.</p>
+        <div class="svc-tools"><span class="tool-tag">Data Science</span><span class="tool-tag">IA</span><span class="tool-tag">Automação</span></div>
+        <div class="svc-price">R$ 800 – 2.400 por sessão ou pacote</div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- PROJETOS -->
+<section id="projetos" style="background:var(--bg2);border-top:1px solid var(--border2);border-bottom:1px solid var(--border2);">
+  <div class="inner">
+    <div class="eyebrow">Projetos</div>
+    <h2>O que já está no ar</h2>
+    <p class="sec-sub">Projetos reais funcionando agora. Você pode testar cada um deles.</p>
+    <div class="proj-grid">
+
+      <div class="proj-card">
+        <div class="proj-top pt-gold">🤖</div>
+        <div class="proj-body">
+          <div class="proj-tags"><span class="ptag ptag-g">IA</span><span class="ptag ptag-c">Python</span><span class="ptag ptag-gr">Live</span></div>
+          <div class="proj-name">Paulo AI — Chat Inteligente</div>
+          <p class="proj-desc">Chatbot com busca em tempo real especializado por nicho. Capta leads com score automático e registra no Google Sheets.</p>
+          <div class="proj-results">
+            <div class="pr"><span class="pr-check">✓</span>5 nichos + diagnóstico por segmento</div>
+            <div class="pr"><span class="pr-check">✓</span>Score de leads 1–10 automático</div>
+            <div class="pr"><span class="pr-check">✓</span>Dashboard admin com filtros</div>
+          </div>
+          <a href="https://paulo-ai.streamlit.app" target="_blank" class="proj-link">→ Testar agora</a>
+        </div>
+      </div>
+
+      <div class="proj-card">
+        <div class="proj-top pt-green">📱</div>
+        <div class="proj-body">
+          <div class="proj-tags"><span class="ptag ptag-gr">n8n</span><span class="ptag ptag-c">WhatsApp</span><span class="ptag ptag-gr">Live</span></div>
+          <div class="proj-name">WhatsApp Bot com IA</div>
+          <p class="proj-desc">Automação completa via Evolution API + n8n. Diagnóstico por nicho, link do Google Calendar e confirmação automática com Meet.</p>
+          <div class="proj-results">
+            <div class="pr"><span class="pr-check">✓</span>Fluxo completo de 5 mensagens</div>
+            <div class="pr"><span class="pr-check">✓</span>Agendamento via Google Calendar</div>
+            <div class="pr"><span class="pr-check">✓</span>Alerta em tempo real quando agendado</div>
+          </div>
+          <a href="https://wa.me/5511951131232?text=Olá Paulo, vi seu assistente de IA e quero saber mais!" target="_blank" class="proj-link">→ Testar no WhatsApp</a>
+        </div>
+      </div>
+
+      <div class="proj-card">
+        <div class="proj-top pt-cyan">📊</div>
+        <div class="proj-body">
+          <div class="proj-tags"><span class="ptag ptag-c">Sheets</span><span class="ptag ptag-p">Dashboard</span><span class="ptag ptag-gr">Live</span></div>
+          <div class="proj-name">Sistema de Leads com Score</div>
+          <p class="proj-desc">Cada conversa vira um lead qualificado automaticamente — com nicho, cidade, intenção, score e estágio de compra.</p>
+          <div class="proj-results">
+            <div class="pr"><span class="pr-check">✓</span>Frio / Morno / Quente automático</div>
+            <div class="pr"><span class="pr-check">✓</span>Painel visual com filtros e busca</div>
+            <div class="pr"><span class="pr-check">✓</span>Exportação de dados</div>
+          </div>
+          <a class="proj-link proj-link-lock">🔒 Acesso restrito</a>
+        </div>
+      </div>
+
+      <div class="proj-card">
+        <div class="proj-top pt-orange">🎯</div>
+        <div class="proj-body">
+          <div class="proj-tags"><span class="ptag ptag-o">Google Ads</span><span class="ptag ptag-pk">Meta Ads</span></div>
+          <div class="proj-name">Gestão de Tráfego Pago</div>
+          <p class="proj-desc">Campanhas no Google, Meta e TikTok com otimização contínua, A/B testing de criativos e dashboard de performance unificado.</p>
+          <div class="proj-results">
+            <div class="pr"><span class="pr-check">✓</span>3 plataformas gerenciadas</div>
+            <div class="pr"><span class="pr-check">✓</span>Relatório mensal com análise de ROAS</div>
+            <div class="pr"><span class="pr-check">✓</span>IA para otimização de audiências</div>
+          </div>
+          <a class="proj-link proj-link-lock">🔒 Projeto privado</a>
+        </div>
+      </div>
+
+      <div class="proj-card">
+        <div class="proj-top pt-purple">🛒</div>
+        <div class="proj-body">
+          <div class="proj-tags"><span class="ptag ptag-o">Retail Media</span><span class="ptag ptag-p">E-commerce</span></div>
+          <div class="proj-name">Retail Media Hub</div>
+          <p class="proj-desc">Dashboard unificado para Amazon, Mercado Livre e Shopee. ROAS por SKU, campanhas e análise competitiva em tempo real.</p>
+          <div class="proj-results">
+            <div class="pr"><span class="pr-check">✓</span>Visão consolidada multicanal</div>
+            <div class="pr"><span class="pr-check">✓</span>Otimização com IA</div>
+            <div class="pr"><span class="pr-check">✓</span>Alertas de performance</div>
+          </div>
+          <a class="proj-link proj-link-lock">🔒 Em desenvolvimento</a>
+        </div>
+      </div>
+
+      <div class="proj-card">
+        <div class="proj-top pt-pink">📝</div>
+        <div class="proj-body">
+          <div class="proj-tags"><span class="ptag ptag-pk">Blog</span><span class="ptag ptag-g">AdSense</span><span class="ptag ptag-gr">SEO</span></div>
+          <div class="proj-name">Blog Automatizado com IA</div>
+          <p class="proj-desc">Blog com artigos SEO sobre IA, automação e e-commerce publicados automaticamente pela IA. Monetização via Google AdSense.</p>
+          <div class="proj-results">
+            <div class="pr"><span class="pr-check">✓</span>Publicação automática</div>
+            <div class="pr"><span class="pr-check">✓</span>SEO otimizado por IA</div>
+            <div class="pr"><span class="pr-check">✓</span>Monetização passiva</div>
+          </div>
+          <a class="proj-link proj-link-lock">🔒 Em desenvolvimento</a>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- COMO FUNCIONO -->
+<section>
+  <div class="inner">
+    <div class="eyebrow">Processo</div>
+    <h2>Da conversa ao resultado</h2>
+    <p class="sec-sub">Sem enrolação. Começamos pelo diagnóstico gratuito e entregamos em 7 dias.</p>
+    <div class="steps">
+      <div class="step"><div class="step-num">1</div><div class="step-title">Diagnóstico gratuito</div><p class="step-desc">30 minutos para entender seu negócio, dores e objetivos. Sem compromisso.</p></div>
+      <div class="step"><div class="step-num">2</div><div class="step-title">Proposta personalizada</div><p class="step-desc">Escopo, prazo, entregáveis e valor — tudo detalhado em 2 dias.</p></div>
+      <div class="step"><div class="step-num">3</div><div class="step-title">Desenvolvimento</div><p class="step-desc">Construção da solução com checkpoints para feedback. Entrega em 7–14 dias.</p></div>
+      <div class="step"><div class="step-num">4</div><div class="step-title">Seu negócio no piloto</div><p class="step-desc">Automação ativa, leads capturados, campanhas rodando. Suporte de 30 dias incluído.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- PACOTES -->
+<section id="pacotes" style="background:var(--bg2);border-top:1px solid var(--border2);border-bottom:1px solid var(--border2);">
+  <div class="inner">
+    <div class="eyebrow">Pacotes</div>
+    <h2>Escolha o seu plano</h2>
+    <p class="sec-sub">Pacotes pensados para diferentes momentos do seu negócio. Todos incluem suporte.</p>
+    <div class="price-grid">
+
+      <div class="price-card">
+        <div class="pkg-name">Starter</div>
+        <div class="pkg-price">R$ 2.000</div>
+        <div class="pkg-period">/ mês · sem fidelidade</div>
+        <div class="pkg-divider"></div>
+        <div class="pkg-items">
+          <div class="pkg-item"><span class="pkg-check">✓</span>Chatbot básico (1 nicho)</div>
+          <div class="pkg-item"><span class="pkg-check">✓</span>1 automação simples</div>
+          <div class="pkg-item"><span class="pkg-check">✓</span>Relatório mensal</div>
+          <div class="pkg-item"><span class="pkg-check">✓</span>Suporte via WhatsApp</div>
+        </div>
+        <a href="https://wa.me/5511951131232?text=Quero saber mais sobre o pacote Starter" target="_blank" class="pkg-btn">Começar agora</a>
+      </div>
+
+      <div class="price-card">
+        <div class="pkg-name">Growth</div>
+        <div class="pkg-price">R$ 4.000</div>
+        <div class="pkg-period">/ mês · sem fidelidade</div>
+        <div class="pkg-divider"></div>
+        <div class="pkg-items">
+          <div class="pkg-item"><span class="pkg-check">✓</span>Chatbot completo (5 nichos)</div>
+          <div class="pkg-item"><span class="pkg-check">✓</span>2 automações com IA</div>
+          <div class="pkg-item"><span class="pkg-check">✓</span>Tráfego pago (1 plataforma)</div>
+          <div class="pkg-item"><span class="pkg-check">✓</span>Dashboard de performance</div>
+          <div class="pkg-item"><span class="pkg-check">✓</span>Reunião quinzenal</div>
+        </div>
+        <a href="https://wa.me/5511951131232?text=Quero saber mais sobre o pacote Growth" target="_blank" class="pkg-btn">Começar agora</a>
+      </div>
+
+      <div class="price-card featured">
+        <div class="featured-badge">Mais popular</div>
+        <div class="pkg-name">Pro</div>
+        <div class="pkg-price">R$ 7.500</div>
+        <div class="pkg-period">/ mês · sem fidelidade</div>
+        <div class="pkg-divider"></div>
+        <div class="pkg-items">
+          <div class="pkg-item"><span class="pkg-check">✓</span>Chatbot + WhatsApp Bot</div>
+          <div class="pkg-item"><span class="pkg-check">✓</span>Automações ilimitadas</div>
+          <div class="pkg-item"><span class="pkg-check">✓</span>Tráfego pago (3 plataformas)</div>
+          <div class="pkg-item"><span class="pkg-check">✓</span>Retail Media</div>
+          <div class="pkg-item"><span class="pkg-check">✓</span>Dashboard completo</div>
+          <div class="pkg-item"><span class="pkg-check">✓</span>Consultoria mensal</div>
+        </div>
+        <a href="https://wa.me/5511951131232?text=Quero saber mais sobre o pacote Pro" target="_blank" class="pkg-btn pkg-btn-gold">Começar agora</a>
+      </div>
+
+      <div class="price-card">
+        <div class="pkg-name">Enterprise</div>
+        <div class="pkg-price">Sob consulta</div>
+        <div class="pkg-period">/ dedicação exclusiva</div>
+        <div class="pkg-divider"></div>
+        <div class="pkg-items">
+          <div class="pkg-item"><span class="pkg-check">✓</span>Tudo do Pro</div>
+          <div class="pkg-item"><span class="pkg-check">✓</span>Pesquisa de mercado</div>
+          <div class="pkg-item"><span class="pkg-check">✓</span>Data Science aplicado</div>
+          <div class="pkg-item"><span class="pkg-check">✓</span>20h/mês dedicadas</div>
+          <div class="pkg-item"><span class="pkg-check">✓</span>SLA garantido</div>
+        </div>
+        <a href="https://wa.me/5511951131232?text=Quero saber mais sobre o pacote Enterprise" target="_blank" class="pkg-btn">Conversar agora</a>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- CTA -->
+<div class="cta-section" id="contato">
+  <div class="cta-inner">
+    <div class="cta-eyebrow">// Próximo passo</div>
+    <div class="cta-title">Diagnóstico gratuito de 30 minutos</div>
+    <p class="cta-sub">Analisamos seus processos e você vê exatamente onde a automação, o tráfego pago e a IA podem economizar tempo e aumentar receita. Sem compromisso.</p>
+    <div class="cta-btns">
+      <a href="https://calendar.app.google/T7JSVQ1ssH3UjAkE6" target="_blank" class="btn-gold">📅 Agendar agora — grátis</a>
+      <a href="https://paulo-ai.streamlit.app" target="_blank" class="btn-ghost">Testar o Paulo AI →</a>
+    </div>
+  </div>
+</div>
+
+<footer>
+  <div class="footer-l"><strong>Paulo Santos</strong> · IA, Automação & Tráfego Pago · 2026</div>
+  <div class="footer-r">
+    <a href="https://instagram.com/paulosantos.growthai" target="_blank">@paulosantos.growthai</a>
+    <a href="https://wa.me/5511951131232" target="_blank">WhatsApp</a>
+    <a href="https://paulo-ai.streamlit.app" target="_blank">Paulo AI</a>
+    <a href="https://calendar.app.google/T7JSVQ1ssH3UjAkE6" target="_blank">Agendar</a>
+  </div>
+</footer>
+
+</body>
+</html>
